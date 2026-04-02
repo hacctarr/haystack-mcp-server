@@ -1,0 +1,11 @@
+node_modules/
+*.log
+
+# Secrets and local config - never commit
+haystack-cookies.json
+config.json
+
+# Editor files
+.DS_Store
+*.swp
+*.swo

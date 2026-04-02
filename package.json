@@ -1,0 +1,13 @@
+{
+  "name": "haystack-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for Haystack (OpenSearch) production log search",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.5.0"
+  }
+}
