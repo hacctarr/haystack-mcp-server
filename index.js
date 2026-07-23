@@ -24,9 +24,9 @@ const COOKIES_FILE = path.join(os.homedir(), '.claude', 'haystack-cookies.json')
 // session cookies that expire ~daily. Grafana is the DEFAULT transport when a
 // token resolves; the cookie transport below is preserved untouched as a
 // fallback. Force either with HAYSTACK_TRANSPORT=grafana|cookie (default auto).
-const GRAFANA_URL = (process.env.GRAFANA_URL || config.grafanaUrl || 'https://alkami.grafana.net').replace(/\/$/, '');
+const GRAFANA_URL = (process.env.GRAFANA_URL || config.grafanaUrl || 'https://example.grafana.net').replace(/\/$/, '');
 const GRAFANA_DS_UID = process.env.GRAFANA_DS_UID || config.grafanaDsUid || 'ee1rhbipzx5a8f'; // haystack-prod (elasticsearch)
-const GRAFANA_CONFIG_FILE = path.join(os.homedir(), '.claude', 'grafana-config-alkami.js');
+const GRAFANA_CONFIG_FILE = path.join(os.homedir(), '.claude', 'grafana-config-example.js');
 
 function resolveGrafanaToken() {
   // Precedence: explicit env > haystack config.json > parsed from the shared
@@ -61,7 +61,7 @@ const TRANSPORT_RECOVERY = {
   grafana:
     'Active transport: grafana-token. If this is an auth failure, the Grafana ' +
     'service-account token is likely revoked/rotated or lacks datasource access — ' +
-    'update API_TOKEN in ~/.claude/grafana-config-alkami.js, OR set ' +
+    'update API_TOKEN in ~/.claude/grafana-config-example.js, OR set ' +
     'HAYSTACK_TRANSPORT=cookie to use the cookie fallback, then restart Claude Code.',
   cookie:
     'Active transport: cookie. If this is an auth failure (401), the session ' +
